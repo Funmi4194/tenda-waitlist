@@ -46,14 +46,14 @@ function doPost(e) {
     }
 
     const position = last; // header is row 1, so new row number - 1
-    const roles = { individual: "Personal use", business: "My business", partner: "Partner or investor" };
+    const roles = { individual: "Selling crypto myself", business: "A business or trader", partner: "Partner or investor" };
     sh.appendRow([
       position,
       new Date(),
       first,
       clean_(d.last, 80),
       email,
-      roles[d.role] || "Personal use",
+      roles[d.role] || "Selling crypto myself",
       clean_(d.source, 200),
     ]);
     return json_({ ok: true, position: position });

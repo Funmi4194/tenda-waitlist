@@ -1,6 +1,6 @@
 # Tenda waitlist
 
-Pre-launch waitlist page for Tenda by Tenda Innovations Limited: move money from one bank to another.
+Pre-launch waitlist page for Tenda by Tenda Innovations Limited: sell crypto for naira, paid straight to your bank account.
 
 | File | What it is |
 | --- | --- |
