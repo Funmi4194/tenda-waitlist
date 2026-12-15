@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tenda">
+  <rect width="64" height="64" rx="16" fill="#FF5A1F"/>
+  <path d="M27 13v24c0 7 4.5 11 11.5 11H44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 25h24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="47" cy="17" r="4.5" fill="#14110F"/>
+</svg>

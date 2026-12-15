@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenda waitlist</title>
+<meta name="claude:search" content="A waitlist sign-up page for Tenda, a fintech app from Tenda Innovations Limited for moving money from one bank account to another. Visitors enter their name and email to get early access. A bold orange page with the Tenda logo, a large sign-up form and a short how-it-works strip, like a startup pre-launch landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--or:#ff5a1f;--ink:light-dark(#14110f,#fff4ee);--bg:light-dark(#fff,#14110f);--card:light-dark(#fff,#211b18);--line:light-dark(#e9e2dd,#3a302b);--soft:light-dark(#6b625c,#b9aca4);--hero:light-dark(#ff5a1f,#c8400f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.04em;color:#fff;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.pill{color:#fff;border:1.5px solid #ffffff80;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+header{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.big{position:absolute;right:-6vw;bottom:-12vw;width:min(62vw,720px);opacity:.16;pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,6vw,88px) clamp(40px,7vw,104px);position:relative}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.045em;margin:0 0 18px;font-weight:800}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:32em;margin:0 0 28px;color:#fff;opacity:.94}
+.count{display:flex;align-items:center;gap:12px;font-weight:500}
+.dots{display:flex}.dots i{width:30px;height:30px;border-radius:50%;border:2px solid var(--hero);margin-left:-8px;background:#14110f}
+.dots i:first-child{margin-left:0;background:#ffd2bf}.dots i:nth-child(2){background:#fff}
+form{position:relative}
+form,.done{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -30px #4a1300a0}
+form h2,.done h2{margin:0 0 6px;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+form p.sub{margin:0 0 22px;color:var(--soft)}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;margin-bottom:16px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #ff5a1f66;outline-offset:1px;border-color:var(--or)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+button{width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;min-height:52px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:hover{background:var(--or);color:#fff}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--soft)}
+.msg.err{color:#d62d00}
+.fine{font-size:13px;color:var(--soft);margin:14px 0 0}
+.done{text-align:center}
+.done .tick{width:64px;height:64px;margin:0 auto 14px}
+.done p{color:var(--soft);margin:8px 0 0}
+.done strong{color:var(--or);font-size:40px;letter-spacing:-.03em;display:block;line-height:1.1;margin-top:14px}
+[hidden]{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.steps h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+.steps p{margin:0;color:var(--soft)}
+.n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--or);color:#fff;font-weight:800;font-size:18px}
+.lead{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.035em;margin:0 0 clamp(20px,3vw,36px);font-weight:800;max-width:18em}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+footer .brand{color:var(--ink);font-size:20px}footer .brand svg{width:28px;height:28px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#FF5A1F"/>
+    <path d="M27 13v24c0 7 4.5 11 11.5 11H44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 25h24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="47" cy="17" r="4.5" fill="#14110F"/>
+  </symbol>
+  <symbol id="markw" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <path d="M27 13v24c0 7 4.5 11 11.5 11H44" fill="none" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 25h24" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="47" cy="17" r="4.5" fill="#14110F"/>
+  </symbol>
+</svg>
+
+<header>
+  <svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 13v24c0 7 4.5 11 11.5 11H44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 25h24" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <nav><a class="brand" href="#join"><svg><use href="#markw"/></svg>tenda</a><span class="pill">Coming soon</span></nav>
+  </div></div>
+  <div class="band" style="padding-block:0"><div class="wrap hero">
+    <div>
+      <h1>Move money between your banks in a few taps.</h1>
+      <p class="lede">Tenda lets you send funds from one bank account to another, yours or someone else's, from one simple app. Join the waitlist to be among the first in when we launch.</p>
+      <div class="count"><span class="dots"><i></i><i></i><i></i></span><span id="cnt">Early access opens in waves, earliest sign-ups first</span></div>
+    </div>
+    <div id="join">
+      <form id="f" novalidate>
+        <h2>Join the waitlist</h2>
+        <p class="sub">One email when your invite is ready. No spam.</p>
+        <div class="row">
+          <div><label for="fn">First name</label><input id="fn" name="first" autocomplete="given-name" required></div>
+          <div><label for="ln">Last name</label><input id="ln" name="last" autocomplete="family-name"></div>
+        </div>
+        <label for="em">Email</label>
+        <input id="em" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <label for="role">I'm joining as</label>
+        <select id="role" name="role">
+          <option value="individual">Personal use</option>
+          <option value="business">My business</option>
+          <option value="partner">A partner or investor</option>
+        </select>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button id="go" type="submit">Get early access</button>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="fine">By joining you agree that Tenda Innovations Limited may email you about Tenda.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <svg class="tick"><use href="#mark"/></svg>
+        <h2>You're on the list</h2>
+        <p id="dmsg">We'll email you when your invite is ready.</p>
+        <strong id="pos" hidden></strong>
+      </div>
+    </div>
+  </div></div>
+</header>
+
+<section class="band"><div class="wrap">
+  <p class="lead">How Tenda works</p>
+  <div class="steps">
+    <div><span class="n">1</span><h3>Link your banks</h3><p>Connect the bank accounts you already use. No new account to fund.</p></div>
+    <div><span class="n">2</span><h3>Move your money</h3><p>Pick where it comes from and where it goes, enter an amount, and send.</p></div>
+    <div><span class="n">3</span><h3>Track every transfer</h3><p>See each transfer from start to finish, with a clear record of where your money went.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#join"><svg><use href="#mark"/></svg>tenda</a>
+  <span>© 2026 Tenda Innovations Limited</span>
+</div></footer>
+
+<script>
+{
+  // Paste your Google Apps Script web app URL here (it ends in /exec).
+  // Used when this page is hosted on your own site.
+  const ENDPOINT = "";
+
+  const f = document.getElementById("f"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  const done = document.getElementById("done"), pos = document.getElementById("pos"), dmsg = document.getElementById("dmsg");
+  let db = null, me = null;
+
+  const show = (n) => {
+    f.hidden = true; done.hidden = false;
+    if (n) { pos.hidden = false; pos.textContent = "#" + n; dmsg.textContent = "Your place in line. We'll email you when your invite is ready."; }
+  };
+
+  const ready = window.claude?.use ? Promise.all([window.claude.use("db"), window.claude.use("user")]).then(async ([d, u]) => {
+    if (!d || !u) return;
+    db = d; me = await u.id();
+    try {
+      const s = await db.doc("waitlist/" + me).get();
+      if (s.exists) show(s.data().n);
+    } catch (e) {}
+  }).catch(() => {}) : Promise.resolve();
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    const d = Object.fromEntries(new FormData(f));
+    d.first = d.first.trim(); d.last = d.last.trim(); d.email = d.email.trim().toLowerCase();
+    if (!d.first) { msg.className = "msg err"; msg.textContent = "Add your first name."; f.fn.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { msg.className = "msg err"; msg.textContent = "That email doesn't look right."; f.em.focus(); return; }
+    d.joined = new Date().toISOString();
+    go.disabled = true; go.textContent = "Joining…";
+    try {
+      await Promise.race([ready, new Promise(r => setTimeout(r, 4000))]);
+      if (db && me) {
+        let n = null;
+        try { const all = await db.collection("waitlist").get(); n = all.docs.length + 1; } catch (e) {}
+        await db.doc("waitlist/" + me).set({ ...d, n });
+        show(n);
+      } else if (ENDPOINT) {
+        const q = new URLSearchParams(location.search);
+        d.source = q.get("utm_source") || q.get("ref") || document.referrer || "direct";
+        // text/plain keeps this a simple request, which Apps Script accepts across sites
+        const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+        const out = await r.json();
+        if (!out.ok) throw new Error(out.error === "invalid" ? "invalid" : "server");
+        show(out.position);
+      } else {
+        throw new Error("nowhere");
+      }
+    } catch (err) {
+      msg.className = "msg err";
+      msg.textContent = String(err.message) === "nowhere"
+        ? "Sign-ups aren't connected yet on this copy of the page."
+        : String(err.message) === "invalid"
+        ? "Check your name and email and try again."
+        : "Couldn't save that. Check your connection and try again.";
+      go.disabled = false; go.textContent = "Get early access";
+    }
+  });
+}
+</script>
+</body>
+</html>
